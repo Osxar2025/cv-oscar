@@ -1,415 +1,556 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hoja de vida | Oscar A Correa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portafolio-certificados.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoja de vida | Oscar A Correa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portafolio-certificados.css">
 </head>
-<body>
-<div class="page-shell">
-  <header class="topbar">
-    <div>
-      <p class="eyebrow">Hoja de vida</p>
-      <h1>Oscar A Correa</h1>
-      <p class="tagline">Profesional con enfoque en diseño de experiencias, análisis de información y desarrollo de interfaces claras, funcionales y con impacto en la operación del negocio.</p>
-    </div>
+<body data-theme="ingenieria">
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Hoja de vida</p>
+        <h1 id="profileName">Oscar A Correa</h1>
+        <p class="tagline" id="profileTagline">Profesional con enfoque en diseño de experiencias, análisis de información y desarrollo de interfaces claras, funcionales y con impacto en la operación del negocio.</p>
+      </div>
 
-    <div class="top-actions">
-      <ul class="contact-list">
-        <li>+57 3116427476</li>
-        <li>oscarandrescorreamedina@gmail.com</li>
-        <li>Granada - Sucre, Colombia</li>
-      </ul>
-      <button class="add-btn" id="openModalBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        Añadir certificado
-      </button>
-    </div>
-  </header>
+      <div class="top-actions">
+        <ul class="contact-list" id="contactList"></ul>
+      </div>
+    </header>
 
-  <main class="cv-layout">
-    <aside class="sidebar">
-      <section class="profile-card">
-        <h2>Perfil profesional</h2>
-        <p>Especialista en comunicación visual, análisis de datos y creación de soluciones digitales orientadas a la productividad, la usabilidad y los resultados de negocio.</p>
-      </section>
+    <nav class="tab-nav" aria-label="Perfiles de hoja de vida">
+      <button class="tab-btn active" data-profile="ingenieria" type="button">Ingeniería</button>
+      <button class="tab-btn" data-profile="agropecuaria" type="button">Agropecuaria</button>
+    </nav>
 
-      <section class="profile-card">
-        <h2>Contacto</h2>
-        <ul class="mini-list">
-          <li><div><strong>Email</strong><br>oscar@email.com</div></li>
-          <li><div><strong>Teléfono</strong><br>+57 300 000 0000</div></li>
-          <li><div><strong>LinkedIn</strong><br>linkedin.com/in/oscar</div></li>
-          <li><div><strong>Ubicación</strong><br>Bogotá, Colombia</div></li>
-        </ul>
-      </section>
-
-      <section class="profile-card">
-        <h2>Habilidades</h2>
-        <div class="chip-list">
-          <span class="chip">UX/UI</span>
-          <span class="chip">HTML</span>
-          <span class="chip">CSS</span>
-          <span class="chip">JavaScript</span>
-        </div>
-      </section>
-    </aside>
-
-    <div class="content">
-      <section class="panel">
-        <div class="section-header"><span>Experiencia</span></div>
-
-        <article class="job">
-          <div class="job-top">
-            <div>
-              <h3>Orientador escolar en zonas de encuentro e inclusion social</h3>
-              <p class="company">Centro Escucha Since-Sucre / Alcaldia de Since</p>
-            </div>
-            <span class="period">octubre 2023 - diciembre 2024</span>
-          </div>
-          <ul>
-            <li>Acompanamiento a estudiantes en contextos de encuentro e inclusión social.</li>
-            <li>Capacitacion a poblacion vulnerable.</li>
-            <li>Programación de encuentros con el fin de promover la integración social.</li>
-          </ul>
-        </article>
-
-        <article class="job">
-          <div class="job-top">
-            <div>
-              <h3>Vendedor / Bodequero </h3>
-              <p class="company">Deposito la albarrada</p>
-            </div>
-            <span class="period">abril 2026 - julio 2026</span>
-          </div>
-          <ul>
-            <li>Atención al cliente y ventas.</li>
-            <li>Manejo de inventario y organización.</li>
-            <li>Domicilios.</li>
-          </ul>
-        </article>
-      </section>
-
-      <section class="panel">
-        <div class="section-header"><span>Educación</span></div>
-
-        <article class="edu-item">
-          <div class="edu-top">
-            <div>
-              <h3>Ingeniería de Software</h3>
-              <p class="school">Universidad de Cartagena </p>
-            </div>
-            <span class="period">2023 - presente</span>
-          </div>
-        </article>
-
-        <article class="edu-item">
-          <div class="edu-top">
-            <div>
-              <h3>Bootcamp en programacion basica</h3>
-              <p class="school">Universidad tecnológica de Bolivar</p>
-            </div>
-            <span class="period">abril 2024 - julio 2024</span>
-          </div>
-        </article>
-      
-
-      <article class="edu-item">
-          <div class="edu-top">
-            <div>
-              <h3>Implementación de la metodología Scrum</h3>
-              <p class="school">SENA</p>
-            </div>
-            <span class="period">Julio 2026 - agosto 2026</span>
-          </div>
-        </article>
-
-        <article class="edu-item">
-          <div class="edu-top">
-            <div>
-              <h3>Ingeniería de Software</h3>
-              <p class="school">Universidad de Cartagena </p>
-            </div>
-            <span class="period">2023 - presente</span>
-          </div>
-        </article>
-
-        <article class="edu-item">
-          <div class="edu-top">
-            <div>
-              <h3>Desarrollo de aplicaciones moviles conla app invertor</h3>
-              <p class="school">SENA </p>
-            </div>
-            <span class="period">diciembre 2025 - diciembre 2025</span>
-          </div>
-        </article>
+    <main class="cv-layout">
+      <aside class="sidebar">
+        <section class="profile-card">
+          <h2>Perfil profesional</h2>
+          <p id="profileSummary"></p>
         </section>
 
-      <section class="panel">
-        <div class="section-header"><span>Habilidades</span></div>
-        <div class="skill-grid">
-          <div class="skill-item">
-            <strong>UX / UI</strong>
-            <div class="progress"><span style="width:90%"></span></div>
-          </div>
-          <div class="skill-item">
-            <strong>HTML / CSS</strong>
-            <div class="progress"><span style="width:92%"></span></div>
-          </div>
-          <div class="skill-item">
-            <strong>JavaScript</strong>
-            <div class="progress"><span style="width:80%"></span></div>
-          </div>
-          <div class="skill-item">
-            <strong>Investigación</strong>
-            <div class="progress"><span style="width:88%"></span></div>
-          </div>
-          <div class="skill-item">
-            <strong>Comunicación</strong>
-            <div class="progress"><span style="width:94%"></span></div>
-          </div>
-        </div>
-      </section>
+        <section class="profile-card">
+          <h2>Contacto</h2>
+          <ul class="mini-list" id="profileContact"></ul>
+        </section>
 
-      <section class="panel certificates-section">
-        <div class="section-header">
-          <span>Certificados</span>
-          <div class="ledger-count"><b id="countNum">0</b> registrados</div>
-        </div>
-        <div class="ledger-header">
-          <span>Fecha</span>
-          <span>Certificado / Descripción</span>
-        </div>
-        <div id="list"></div>
-      </section>
-    </div>
-  </main>
-</div>
+        <section class="profile-card">
+          <h2>Habilidades</h2>
+          <div class="chip-list" id="profileSkills"></div>
+        </section>
+      </aside>
 
-<div class="overlay" id="overlay">
-  <div class="modal">
-    <h2>Añadir certificado</h2>
-    <p class="sub">Completa los datos del certificado y su descripción.</p>
-    <form id="certForm">
-      <div class="field">
-        <label for="title">Título del certificado</label>
-        <input type="text" id="title" required placeholder="Ej. Certificación en Diseño UX">
+      <div class="content">
+        <section class="panel">
+          <div class="section-header section-header-with-actions">
+            <span>Experiencia</span>
+            <div class="section-actions">
+              <button class="mini-action-btn" data-action="add-experience" type="button">Agregar experiencia</button>
+              <button class="mini-action-btn" data-action="edit-experience" type="button">Editar experiencia</button>
+            </div>
+          </div>
+          <div id="experienceList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-header section-header-with-actions">
+            <span>Educación</span>
+            <div class="section-actions">
+              <button class="mini-action-btn" data-action="add-education" type="button">Agregar educación</button>
+              <button class="mini-action-btn" data-action="edit-education" type="button">Editar educación</button>
+            </div>
+          </div>
+          <div id="educationList"></div>
+        </section>
       </div>
-      <div class="field">
-        <label for="issuer">Institución emisora</label>
-        <input type="text" id="issuer" required placeholder="Ej. Coursera, Google, Universidad...">
-      </div>
-      <div class="field">
-        <label for="date">Fecha de emisión</label>
-        <input type="date" id="date" required>
-      </div>
-      <div class="field">
-        <label for="category">Categoría</label>
-        <select id="category">
-          <option value="Técnico">Técnico</option>
-          <option value="Diseño">Diseño</option>
-          <option value="Idioma">Idioma</option>
-          <option value="Negocios">Negocios</option>
-          <option value="Otro">Otro</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="desc">Descripción</label>
-        <textarea id="desc" required placeholder="¿Qué aprendiste? ¿Qué habilidades certifica?"></textarea>
-      </div>
-      <div class="field">
-        <label for="image">Imagen o sello (opcional)</label>
-        <div class="file-row">
-          <input type="file" id="image" accept="image/*">
-          <img id="thumbPreview" class="thumb-preview" alt="Previsualización del certificado">
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="cancelBtn">Cancelar</button>
-        <button type="submit" class="btn-primary" id="saveBtn">Guardar certificado</button>
-      </div>
-    </form>
+    </main>
   </div>
-</div>
 
-<div class="toast" id="toast"></div>
-
-<script>
-  const STORAGE_KEY = 'certificates';
-  let certs = [];
-
-  const listEl = document.getElementById('list');
-  const countEl = document.getElementById('countNum');
-  const overlay = document.getElementById('overlay');
-  const form = document.getElementById('certForm');
-  const toast = document.getElementById('toast');
-  const imageInput = document.getElementById('image');
-  const thumbPreview = document.getElementById('thumbPreview');
-  let pendingImage = null;
-
-  function showToast(msg){
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(()=> toast.classList.remove('show'), 2200);
-  }
-
-  function openModal(){
-    overlay.classList.add('open');
-    document.getElementById('title').focus();
-  }
-  function closeModal(){
-    overlay.classList.remove('open');
-    form.reset();
-    pendingImage = null;
-    thumbPreview.classList.remove('is-visible');
-  }
-  document.getElementById('openModalBtn').addEventListener('click', openModal);
-  document.getElementById('cancelBtn').addEventListener('click', closeModal);
-  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeModal(); });
-  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
-
-  function resizeImage(file, maxW){
-    return new Promise((resolve, reject)=>{
-      const reader = new FileReader();
-      reader.onload = (e)=>{
-        const img = new Image();
-        img.onload = ()=>{
-          const scale = Math.min(1, maxW / img.width);
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
-        };
-        img.onerror = reject;
-        img.src = e.target.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  imageInput.addEventListener('change', async ()=>{
-    const file = imageInput.files[0];
-    if(!file) return;
-    try{
-      pendingImage = await resizeImage(file, 300);
-      thumbPreview.src = pendingImage;
-      thumbPreview.classList.add('is-visible');
-    }catch(err){
-      console.error('No se pudo procesar la imagen', err);
-    }
-  });
-
-  function initials(str){
-    return str.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-  }
-
-  function formatDate(iso){
-    const d = new Date(iso + 'T00:00:00');
-    return d.toLocaleDateString('es-ES', {year:'numeric', month:'short'}).replace('.', '');
-  }
-
-  function render(){
-    countEl.textContent = certs.length;
-    if(certs.length === 0){
-      listEl.innerHTML = `
-        <div class="empty">
-          <div class="empty-mark">◆</div>
-          <p>Aún no has agregado certificados.<br>Añade el primero para empezar tu archivo.</p>
-        </div>`;
-      return;
-    }
-    const sorted = [...certs].sort((a,b)=> new Date(b.date) - new Date(a.date));
-    listEl.innerHTML = sorted.map(c => `
-      <div class="cert" data-id="${c.id}">
-        <div class="seal">${c.image ? `<img src="${c.image}" alt="">` : initials(c.issuer || c.title)}</div>
-        <div class="cert-meta">
-          <p class="cert-date">${formatDate(c.date)}</p>
-          <h3 class="cert-title">${escapeHtml(c.title)}</h3>
-          <p class="cert-issuer">${escapeHtml(c.issuer)}</p>
-          <span class="cert-tag">${escapeHtml(c.category)}</span>
+  <div class="overlay" id="authOverlay">
+    <div class="modal">
+      <h2>Autenticación requerida</h2>
+      <p class="sub">Inicia sesión para editar o agregar información protegida.</p>
+      <form id="authForm">
+        <div class="field">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" required placeholder="admin">
         </div>
-        <div class="cert-desc">
-          ${escapeHtml(c.desc)}
-          <div class="cert-actions">
-            <button data-action="delete" data-id="${c.id}">Eliminar</button>
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" required placeholder="••••••••">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="closeAuthBtn">Cancelar</button>
+          <button type="submit" class="btn-primary">Ingresar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="dataOverlay">
+    <div class="modal">
+      <h2 id="dataModalTitle">Información</h2>
+      <form id="dataForm">
+        <div id="dataFormFields"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelDataBtn">Cancelar</button>
+          <button type="submit" class="btn-primary" id="saveDataBtn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="certificateOverlay">
+    <div class="modal">
+      <h2 id="certificateTitle">Certificado</h2>
+      <div class="edu-cert-preview" id="certificateContent"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="closeCertificateBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const profiles = {
+      ingenieria: {
+        name: 'Oscar A Correa',
+        tagline: 'Profesional con enfoque en diseño de experiencias, análisis de información y desarrollo de interfaces claras, funcionales y con impacto en la operación del negocio.',
+        contact: ['+57 3116427476', 'oscarandrescorreamedina@gmail.com', 'Granada - Sucre, Colombia'],
+        summary: 'Especialista en comunicación visual, análisis de datos y creación de soluciones digitales orientadas a la productividad, la usabilidad y los resultados de negocio.',
+        profileContact: [
+          { label: 'Email', value: 'oscarandrescorreamedina@gmail.com' },
+          { label: 'Teléfono', value: '+57 3116427476' },
+          { label: 'LinkedIn', value: 'linkedin.com/in/oscarandrescorrea' },
+          { label: 'Ubicación', value: 'Granada - Sucre, Colombia' }
+        ],
+        skills: ['UX/UI', 'HTML', 'CSS', 'JavaScript', 'Investigación', 'Comunicación'],
+        experience: [
+          {
+            title: 'Orientador escolar en zonas de encuentro e inclusión social',
+            company: 'Centro Escucha Since-Sucre / Alcaldía de Since',
+            period: 'octubre 2023 - diciembre 2024',
+            duties: [
+              'Acompañamiento a estudiantes en contextos de encuentro e inclusión social.',
+              'Capacitación a población vulnerable.',
+              'Programación de encuentros para promover la integración social.'
+            ]
+          },
+          {
+            title: 'Vendedor / Bodeguero',
+            company: 'Depósito La Albarrada',
+            period: 'abril 2026 - julio 2026',
+            duties: [
+              'Atención al cliente y ventas.',
+              'Manejo de inventario y organización.',
+              'Domicilios y control de salidas.'
+            ]
+          }
+        ],
+        education: [
+          {
+            title: 'Ingeniería de software',
+            school: 'Universidad de Cartagena',
+            period: '2023 - presente',
+            certificate: {
+              title: 'Certificado - Ingeniería de Software',
+              issuer: 'Universidad de Cartagena',
+              date: '2026-07-10',
+              description: 'Certificado que reconoce la formación en análisis, diseño, desarrollo y gestión de proyectos de software.'
+            }
+          },
+          {
+            title: 'Bootcamp en programación básica',
+            school: 'Universidad Tecnológica de Bolívar',
+            period: 'abril 2024 - julio 2024',
+            certificate: {
+              title: 'Certificado - Programación Básica',
+              issuer: 'Universidad Tecnológica de Bolívar',
+              date: '2024-07-20',
+              description: 'Curso de fundamentos de programación con lógica, algoritmos y primeros proyectos web.'
+            }
+          },
+          {
+            title: 'Metodología Scrum',
+            school: 'SENA',
+            period: 'julio 2026 - agosto 2026',
+            certificate: {
+              title: 'Certificado - Scrum Foundations',
+              issuer: 'SENA',
+              date: '2026-08-25',
+              description: 'Módulo práctico sobre metodologías ágiles, roles del equipo y gestión de sprints.'
+            }
+          }
+        ]
+      },
+      agropecuaria: {
+        name: 'Oscar A Correa',
+        tagline: 'Profesional orientado a la gestión productiva, el análisis del campo y la mejora de procesos agropecuarios con enfoque sostenible y técnico.',
+        contact: ['+57 3116427476', 'oscarandrescorreamedina@gmail.com', 'Granada - Sucre, Colombia'],
+        summary: 'Especialista en procesos productivos vinculados a la agroindustria, la organización de labores rurales y la optimización de resultados sostenibles en el campo.',
+        profileContact: [
+          { label: 'Email', value: 'oscarandrescorreamedina@gmail.com' },
+          { label: 'Teléfono', value: '+57 3116427476' },
+          { label: 'LinkedIn', value: 'linkedin.com/in/oscaragro' },
+          { label: 'Ubicación', value: 'Granada - Sucre, Colombia' }
+        ],
+        skills: ['Agronomía', 'Planificación', 'Gestión rural', 'Agroindustria', 'Sostenibilidad', 'Producción'],
+        experience: [
+          {
+            title: 'Asistente de campo y producción',
+            company: 'Finca productiva familiar',
+            period: '2021 - 2023',
+            duties: [
+              'Control de siembras, manejo de cultivos y monitoreo de producción.',
+              'Organización de labores agrícolas y supervisión de personal.',
+              'Apoyo en procesos de siembra, cosecha y manejo de inventario.'
+            ]
+          },
+          {
+            title: 'Apoyo administrativo en actividades agropecuarias',
+            company: 'Cooperativa local',
+            period: '2023 - 2025',
+            duties: [
+              'Registro de información productiva y seguimiento de actividades.',
+              'Apoyo a la comercialización de productos y control de inventario.',
+              'Coordinación de tareas entre productores y comunidad.'
+            ]
+          }
+        ],
+        education: [
+          {
+            title: 'Técnico en agropecuaria',
+            school: 'SENA',
+            period: '2021 - 2023',
+            certificate: {
+              title: 'Certificado - Agropecuaria',
+              issuer: 'SENA',
+              date: '2023-11-15',
+              description: 'Certificado en manejo productivo, labores del campo y procesos agropecuarios.'
+            }
+          },
+          {
+            title: 'Gestión de fincas y producción sostenible',
+            school: 'Universidad del Caribe',
+            period: '2024 - 2025',
+            certificate: {
+              title: 'Certificado - Producción Sostenible',
+              issuer: 'Universidad del Caribe',
+              date: '2025-05-20',
+              description: 'Curso de sostenibilidad, producción responsable y gestión de recursos rurales.'
+            }
+          },
+          {
+            title: 'Control de calidad y sanidad animal',
+            school: 'Cámara de comercio regional',
+            period: '2025 - 2026',
+            certificate: {
+              title: 'Certificado - Sanidad y Calidad',
+              issuer: 'Cámara de comercio regional',
+              date: '2026-06-11',
+              description: 'Manejo de buenas prácticas, control sanitario y calidad de procesos ganaderos.'
+            }
+          }
+        ]
+      }
+    };
+
+    const state = {
+      activeProfile: 'ingenieria',
+      loggedIn: false,
+      pendingAction: null
+    };
+
+    const profileName = document.getElementById('profileName');
+    const profileTagline = document.getElementById('profileTagline');
+    const profileSummary = document.getElementById('profileSummary');
+    const contactList = document.getElementById('contactList');
+    const profileContact = document.getElementById('profileContact');
+    const profileSkills = document.getElementById('profileSkills');
+    const experienceList = document.getElementById('experienceList');
+    const educationList = document.getElementById('educationList');
+    const authOverlay = document.getElementById('authOverlay');
+    const dataOverlay = document.getElementById('dataOverlay');
+    const certificateOverlay = document.getElementById('certificateOverlay');
+    const toast = document.getElementById('toast');
+    const dataForm = document.getElementById('dataForm');
+    const dataFormFields = document.getElementById('dataFormFields');
+    const dataModalTitle = document.getElementById('dataModalTitle');
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.profile === state.activeProfile);
+      });
+    }
+
+    function renderProfile() {
+      const active = profiles[state.activeProfile];
+      document.body.setAttribute('data-theme', state.activeProfile);
+      profileName.textContent = active.name;
+      profileTagline.textContent = active.tagline;
+      profileSummary.textContent = active.summary;
+
+      contactList.innerHTML = active.contact.map(item => `<li>${item}</li>`).join('');
+
+      profileContact.innerHTML = active.profileContact.map(item => `
+        <li>
+          <div>
+            <strong>${item.label}</strong><br>${item.value}
+          </div>
+        </li>
+      `).join('');
+
+      profileSkills.innerHTML = active.skills.map(skill => `<span class="chip">${skill}</span>`).join('');
+
+      experienceList.innerHTML = active.experience.map((job, index) => `
+        <article class="job">
+          <div class="job-top">
+            <div>
+              <h3>${job.title}</h3>
+              <p class="company">${job.company}</p>
+            </div>
+            <span class="period">${job.period}</span>
+          </div>
+          <ul>
+            ${job.duties.map(duty => `<li>${duty}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+
+      educationList.innerHTML = active.education.map((item, index) => `
+        <article class="edu-item">
+          <div class="edu-top">
+            <div>
+              <h3>${item.title}</h3>
+              <p class="school">${item.school}</p>
+            </div>
+            <span class="period">${item.period}</span>
+          </div>
+          <div class="edu-actions">
+            <button class="edu-cert-btn" type="button" data-certificate="${index}">Ver certificado</button>
+          </div>
+        </article>
+      `).join('');
+
+      renderTabs();
+    }
+
+    function ensureAuthThen(action) {
+      if (state.loggedIn) {
+        executeAction(action);
+        return;
+      }
+      state.pendingAction = action;
+      authOverlay.classList.add('open');
+    }
+
+    function executeAction(action) {
+      if (action.section === 'experience') {
+        const profile = profiles[state.activeProfile];
+        const item = action.mode === 'edit' ? { ...profile.experience[0], index: 0 } : { title: '', company: '', period: '', duties: [''], index: 'new' };
+        openDataModal({
+          title: action.mode === 'edit' ? 'Editar experiencia' : 'Agregar experiencia',
+          section: 'experience',
+          item,
+          fields: [
+            { name: 'title', label: 'Cargo / puesto', type: 'text', value: item.title || '' },
+            { name: 'company', label: 'Empresa', type: 'text', value: item.company || '' },
+            { name: 'period', label: 'Período', type: 'text', value: item.period || '' },
+            { name: 'duties', label: 'Logros / responsabilidades', type: 'textarea', value: (item.duties || []).join('\n') }
+          ]
+        });
+      }
+
+      if (action.section === 'education') {
+        const profile = profiles[state.activeProfile];
+        const item = action.mode === 'edit' ? { ...profile.education[0], index: 0 } : { title: '', school: '', period: '', certificate: { title: '', issuer: '', date: '', description: '' }, index: 'new' };
+        openDataModal({
+          title: action.mode === 'edit' ? 'Editar educación' : 'Agregar educación',
+          section: 'education',
+          item,
+          fields: [
+            { name: 'title', label: 'Título del estudio', type: 'text', value: item.title || '' },
+            { name: 'school', label: 'Institución', type: 'text', value: item.school || '' },
+            { name: 'period', label: 'Período', type: 'text', value: item.period || '' },
+            { name: 'certificateTitle', label: 'Título del certificado', type: 'text', value: item.certificate?.title || '' },
+            { name: 'certificateIssuer', label: 'Entidad emisora', type: 'text', value: item.certificate?.issuer || '' },
+            { name: 'certificateDate', label: 'Fecha', type: 'date', value: item.certificate?.date || '' },
+            { name: 'certificateDescription', label: 'Descripción del certificado', type: 'textarea', value: item.certificate?.description || '' }
+          ]
+        });
+      }
+    }
+
+    function openDataModal({ title, section, item, fields }) {
+      dataModalTitle.textContent = title;
+      dataForm.dataset.section = section;
+      dataForm.dataset.itemIndex = item.index ?? 'new';
+      dataFormFields.innerHTML = fields.map(field => {
+        if (field.type === 'textarea') {
+          return `
+            <div class="field">
+              <label>${field.label}</label>
+              <textarea name="${field.name}">${field.value || ''}</textarea>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="field">
+            <label>${field.label}</label>
+            <input type="${field.type}" name="${field.name}" value="${escapeHtml(field.value || '')}">
+          </div>
+        `;
+      }).join('');
+      dataOverlay.classList.add('open');
+    }
+
+    function escapeHtml(value) {
+      return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function closeAuth() {
+      authOverlay.classList.remove('open');
+      document.getElementById('authForm').reset();
+    }
+
+    function closeData() {
+      dataOverlay.classList.remove('open');
+      dataForm.reset();
+      dataFormFields.innerHTML = '';
+    }
+
+    function closeCertificate() {
+      certificateOverlay.classList.remove('open');
+      document.getElementById('certificateContent').innerHTML = '';
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        state.activeProfile = button.dataset.profile;
+        renderProfile();
+      });
+    });
+
+    document.querySelectorAll('[data-action]').forEach(button => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.action;
+        if (action.includes('experience')) {
+          ensureAuthThen({ section: 'experience', mode: action.includes('edit') ? 'edit' : 'add' });
+          return;
+        }
+        if (action.includes('education')) {
+          ensureAuthThen({ section: 'education', mode: action.includes('edit') ? 'edit' : 'add' });
+        }
+      });
+    });
+
+    document.getElementById('authForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (username === 'admin' && password === 'cv2026') {
+        state.loggedIn = true;
+        closeAuth();
+        showToast('Acceso autorizado');
+        if (state.pendingAction) {
+          executeAction(state.pendingAction);
+          state.pendingAction = null;
+        }
+        return;
+      }
+
+      showToast('Usuario o contraseña incorrectos');
+    });
+
+    document.getElementById('closeAuthBtn').addEventListener('click', closeAuth);
+    document.getElementById('cancelDataBtn').addEventListener('click', closeData);
+    document.getElementById('closeCertificateBtn').addEventListener('click', closeCertificate);
+
+    dataForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(dataForm);
+      const section = dataForm.dataset.section;
+      const profile = profiles[state.activeProfile];
+
+      if (section === 'experience') {
+        const item = {
+          title: formData.get('title').toString().trim(),
+          company: formData.get('company').toString().trim(),
+          period: formData.get('period').toString().trim(),
+          duties: formData.get('duties').toString().split('\n').map(line => line.trim()).filter(Boolean)
+        };
+
+        if (dataForm.dataset.itemIndex === 'new') {
+          profile.experience.push(item);
+        } else {
+          profile.experience[Number(dataForm.dataset.itemIndex)] = item;
+        }
+      }
+
+      if (section === 'education') {
+        const item = {
+          title: formData.get('title').toString().trim(),
+          school: formData.get('school').toString().trim(),
+          period: formData.get('period').toString().trim(),
+          certificate: {
+            title: formData.get('certificateTitle').toString().trim(),
+            issuer: formData.get('certificateIssuer').toString().trim(),
+            date: formData.get('certificateDate').toString().trim(),
+            description: formData.get('certificateDescription').toString().trim()
+          }
+        };
+
+        if (dataForm.dataset.itemIndex === 'new') {
+          profile.education.push(item);
+        } else {
+          profile.education[Number(dataForm.dataset.itemIndex)] = item;
+        }
+      }
+
+      closeData();
+      renderProfile();
+      showToast('Información guardada');
+    });
+
+    document.getElementById('educationList').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-certificate]');
+      if (!button) return;
+      const index = Number(button.dataset.certificate);
+      const item = profiles[state.activeProfile].education[index];
+      if (!item || !item.certificate) return;
+
+      const cert = item.certificate;
+      document.getElementById('certificateTitle').textContent = cert.title || 'Certificado';
+      document.getElementById('certificateContent').innerHTML = `
+        <div class="seal large">${(cert.issuer || cert.title || 'C').slice(0, 2).toUpperCase()}</div>
+        <div class="edu-cert-details">
+          <p><strong>${escapeHtml(cert.title || item.title)}</strong></p>
+          <p>${escapeHtml(cert.issuer || item.school)}</p>
+          <p>${new Date(cert.date || '2026-01-01').toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
+          <div class="edu-cert-desc">
+            <p>${escapeHtml(cert.description || 'Certificado emitido como parte de la formación académica.')}</p>
           </div>
         </div>
-      </div>
-    `).join('');
-  }
+      `;
+      certificateOverlay.classList.add('open');
+    });
 
-  function escapeHtml(str){
-    const d = document.createElement('div');
-    d.textContent = str || '';
-    return d.innerHTML;
-  }
-
-  listEl.addEventListener('click', async (e)=>{
-    const btn = e.target.closest('button[data-action="delete"]');
-    if(!btn) return;
-    const id = btn.dataset.id;
-    certs = certs.filter(c => c.id !== id);
-    render();
-    await persist();
-    showToast('Certificado eliminado');
-  });
-
-  async function persist(){
-    try{
-      const result = await window.storage.set(STORAGE_KEY, JSON.stringify(certs), false);
-      if(!result){
-        showToast('No se pudo guardar. Intenta de nuevo.');
-      }
-    }catch(err){
-      console.error('Error guardando', err);
-      showToast('Error al guardar los datos.');
-    }
-  }
-
-  async function load(){
-    listEl.innerHTML = `<div class="empty"><p>Cargando certificados…</p></div>`;
-    try{
-      const result = await window.storage.get(STORAGE_KEY, false);
-      certs = result ? JSON.parse(result.value) : [];
-    }catch(err){
-      certs = [];
-    }
-    render();
-  }
-
-  form.addEventListener('submit', async (e)=>{
-    e.preventDefault();
-    const saveBtn = document.getElementById('saveBtn');
-    saveBtn.disabled = true;
-    saveBtn.textContent = 'Guardando…';
-
-    const newCert = {
-      id: 'cert_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
-      title: document.getElementById('title').value.trim(),
-      issuer: document.getElementById('issuer').value.trim(),
-      date: document.getElementById('date').value,
-      category: document.getElementById('category').value,
-      desc: document.getElementById('desc').value.trim(),
-      image: pendingImage
-    };
-    certs.push(newCert);
-    render();
-    await persist();
-
-    saveBtn.disabled = false;
-    saveBtn.textContent = 'Guardar certificado';
-    closeModal();
-    showToast('Certificado añadido');
-  });
-
-  load();
-</script>
+    renderProfile();
+  </script>
 </body>
 </html>
