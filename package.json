@@ -1,0 +1,8 @@
+{
+  "name": "cv-oscar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8080"
+  }
+}
