@@ -7,6 +7,7 @@ export class CvPresenter {
       contactList: document.getElementById('contactList'),
       profileContact: document.getElementById('profileContact'),
       profileSkills: document.getElementById('profileSkills'),
+      profileTabs: document.getElementById('profileTabs'),
       experienceList: document.getElementById('experienceList'),
       educationList: document.getElementById('educationList'),
       authOverlay: document.getElementById('authOverlay'),
@@ -30,16 +31,28 @@ export class CvPresenter {
       .replace(/'/g, '&#039;');
   }
 
-  renderProfile(profile, activeProfile) {
+  renderProfile(profile, activeProfile, profiles) {
     document.body.setAttribute('data-theme', activeProfile);
+    if (/^#[0-9a-f]{6}$/i.test(profile.color || '')) {
+      document.body.style.setProperty('--brass', profile.color);
+      document.body.style.setProperty('--brass-light', profile.color);
+      document.body.style.setProperty('--sage', profile.color);
+      document.body.style.setProperty('--accent-soft', `${profile.color}26`);
+    } else {
+      document.body.style.removeProperty('--brass');
+      document.body.style.removeProperty('--brass-light');
+      document.body.style.removeProperty('--sage');
+      document.body.style.removeProperty('--accent-soft');
+    }
+
     this.elements.profileName.textContent = profile.name;
     this.elements.profileTagline.textContent = profile.tagline;
     this.elements.profileSummary.textContent = profile.summary;
-    this.elements.contactList.innerHTML = profile.contact.map(item => `<li>${item}</li>`).join('');
+    this.elements.contactList.innerHTML = profile.contact.map(item => `<li>${this.escapeHtml(item)}</li>`).join('');
     this.elements.profileContact.innerHTML = profile.profileContact.map(item => `
-      <li><div><strong>${item.label}</strong><br>${item.value}</div></li>
+      <li><div><strong>${this.escapeHtml(item.label)}</strong><br>${this.escapeHtml(item.value)}</div></li>
     `).join('');
-    this.elements.profileSkills.innerHTML = profile.skills.map(skill => `<span class="chip">${skill}</span>`).join('');
+    this.elements.profileSkills.innerHTML = profile.skills.map(skill => `<span class="chip">${this.escapeHtml(skill)}</span>`).join('');
     this.elements.experienceList.innerHTML = profile.experience.map(job => `
       <article class="job">
         <div class="job-top">
@@ -61,9 +74,11 @@ export class CvPresenter {
       </article>
     `).join('');
 
-    document.querySelectorAll('.tab-btn').forEach(button => {
-      button.classList.toggle('active', button.dataset.profile === activeProfile);
-    });
+    this.elements.profileTabs.innerHTML = Object.entries(profiles).map(([profileId, item]) => `
+      <button class="tab-btn${profileId === activeProfile ? ' active' : ''}" data-profile="${this.escapeHtml(profileId)}" type="button" aria-pressed="${profileId === activeProfile}">
+        ${this.escapeHtml(item.label)}
+      </button>
+    `).join('');
   }
 
   showToast(message) {
@@ -93,10 +108,13 @@ export class CvPresenter {
     this.elements.dataForm.dataset.section = section;
     this.elements.dataForm.dataset.itemIndex = item.index ?? 'new';
     this.elements.dataFormFields.innerHTML = fields.map(field => {
+      const required = field.required ? ' required' : '';
       if (field.type === 'textarea') {
-        return `<div class="field"><label>${field.label}</label><textarea name="${field.name}">${field.value || ''}</textarea></div>`;
+        return `<div class="field"><label>${field.label}</label><textarea name="${field.name}"${required}>${this.escapeHtml(field.value || '')}</textarea></div>`;
       }
-      return `<div class="field"><label>${field.label}</label><input type="${field.type}" name="${field.name}" value="${this.escapeHtml(field.value || '')}"></div>`;
+      const accept = field.accept ? ` accept="${this.escapeHtml(field.accept)}"` : '';
+      const value = field.type === 'file' ? '' : ` value="${this.escapeHtml(field.value || '')}"`;
+      return `<div class="field"><label>${field.label}</label><input type="${field.type}" name="${field.name}"${value}${accept}${required}></div>`;
     }).join('');
     this.elements.dataOverlay.classList.add('open');
   }
@@ -104,13 +122,16 @@ export class CvPresenter {
   openCertificate(certificate, fallbackTitle, fallbackSchool) {
     this.elements.certificateTitle.textContent = certificate.title || 'Certificado';
     this.elements.certificateContent.innerHTML = `
-      <div class="seal large">${(certificate.issuer || certificate.title || 'C').slice(0, 2).toUpperCase()}</div>
+      <div class="seal large">${this.escapeHtml((certificate.issuer || certificate.title || 'C').slice(0, 2).toUpperCase())}</div>
       <div class="edu-cert-details">
         <p><strong>${this.escapeHtml(certificate.title || fallbackTitle)}</strong></p>
         <p>${this.escapeHtml(certificate.issuer || fallbackSchool)}</p>
         <p>${new Date(certificate.date || '2026-01-01').toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
         <div class="edu-cert-desc"><p>${this.escapeHtml(certificate.description || 'Certificado emitido como parte de la formación académica.')}</p></div>
       </div>
+      ${certificate.pdfDataUrl
+        ? `<div class="certificate-pdf-wrap"><iframe class="certificate-pdf" title="Documento PDF del certificado" src="${this.escapeHtml(certificate.pdfDataUrl)}"></iframe></div>`
+        : '<p class="certificate-no-file">No hay un PDF adjunto a este certificado.</p>'}
     `;
     this.elements.certificateOverlay.classList.add('open');
   }

@@ -1,5 +1,6 @@
 export const profileData = {
   ingenieria: {
+    label: 'Ingeniería',
     name: 'Oscar A Correa',
     tagline: 'Profesional con enfoque en diseño de experiencias, análisis de información y desarrollo de interfaces claras, funcionales y con impacto en la operación del negocio.',
     contact: ['+57 3116427476', 'oscarandrescorreamedina@gmail.com', 'Granada - Sucre, Colombia'],
@@ -66,6 +67,7 @@ export const profileData = {
     ]
   },
   agropecuaria: {
+    label: 'Agropecuaria',
     name: 'Oscar A Correa',
     tagline: 'Profesional orientado a la gestión productiva, el análisis del campo y la mejora de procesos agropecuarios con enfoque sostenible y técnico.',
     contact: ['+57 3116427476', 'oscarandrescorreamedina@gmail.com', 'Granada - Sucre, Colombia'],

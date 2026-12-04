@@ -11,8 +11,40 @@ export class CvApplicationService {
     return this.profileRepository.getProfile(this.activeProfile);
   }
 
+  getProfiles() {
+    return this.profileRepository.getProfiles();
+  }
+
   switchProfile(profileId) {
+    if (!this.profileRepository.getProfile(profileId)) {
+      throw new Error(`Profile "${profileId}" does not exist`);
+    }
+
     this.activeProfile = profileId;
+  }
+
+  createProfile(profile) {
+    if (!/^#[0-9a-f]{6}$/i.test(profile.color)) {
+      throw new Error('Profile color must be a six-digit hexadecimal color');
+    }
+
+    const baseId = profile.label
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'perfil';
+
+    let profileId = baseId;
+    let suffix = 2;
+    while (this.profileRepository.getProfile(profileId)) {
+      profileId = `${baseId}-${suffix}`;
+      suffix += 1;
+    }
+
+    this.profileRepository.addProfile(profileId, profile);
+    this.activeProfile = profileId;
+    return profileId;
   }
 
   authenticate(username, password) {

@@ -7,8 +7,20 @@ export class InMemoryProfileRepository extends ProfileRepository {
     this.profiles = structuredClone(initialProfiles);
   }
 
+  getProfiles() {
+    return this.profiles;
+  }
+
   getProfile(profileId) {
     return this.profiles[profileId];
+  }
+
+  addProfile(profileId, profile) {
+    if (this.profiles[profileId]) {
+      throw new Error(`Profile "${profileId}" already exists`);
+    }
+
+    this.profiles[profileId] = profile;
   }
 
   saveExperience(profileId, item, index) {

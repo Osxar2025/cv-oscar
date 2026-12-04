@@ -1,6 +1,14 @@
 export class ProfileRepository {
+  getProfiles() {
+    throw new Error('ProfileRepository.getProfiles must be implemented');
+  }
+
   getProfile() {
     throw new Error('ProfileRepository.getProfile must be implemented');
+  }
+
+  addProfile() {
+    throw new Error('ProfileRepository.addProfile must be implemented');
   }
 
   saveExperience() {
